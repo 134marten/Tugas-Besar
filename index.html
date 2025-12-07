@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Klasifikasi HP</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      padding: 20px;
+    }
+    .container {
+      background-color: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      max-width: 500px;
+      margin: auto;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    h2 { text-align: center; }
+    label { display: block; margin-top: 10px; }
+    select, button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    button {
+      background-color: #4CAF50;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 15px;
+    }
+    #hasil {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 18px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Klasifikasi Kelayakan</h2>
+
+    <label>Baterai:</label>
+    <select id="baterai">
+      <option value="Kuat">Kuat</option>
+      <option value="Cukup">Cukup</option>
+      <option value="Lemah">Lemah</option>
+    </select>
+
+    <label>Kamera:</label>
+    <select id="kamera">
+      <option value="Tinggi">Tinggi</option>
+      <option value="Sedang">Sedang</option>
+      <option value="Rendah">Rendah</option>
+    </select>
+
+    <label>Harga:</label>
+    <select id="harga">
+      <option value="Sangat murah">Sangat murah</option>
+      <option value="Murah">Murah</option>
+      <option value="Mahal">Mahal</option>
+      <option value="Sangat mahal">Sangat mahal</option>
+    </select>
+
+    <button onclick="prediksi()">Prediksi</button>
+
+    <div id="hasil"></div>
+  </div>
+
+  <script>
+    async function prediksi() {
+      const baterai = document.getElementById("baterai").value;
+      const kamera = document.getElementById("kamera").value;
+      const harga = document.getElementById("harga").value;
+
+      const response = await fetch("http://127.0.0.1:5000/predict", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({ baterai, kamera, harga })
+      });
+
+      const data = await response.json();
+      document.getElementById("hasil").innerText =
+        `Hasil: ${data.hasil}\n(P(Ya)=${data.pYa}, P(Tidak)=${data.pTidak})`;
+    }
+  </script>
+</body>
+</html>
